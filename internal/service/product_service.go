@@ -7,11 +7,15 @@ import (
 )
 
 type ProductService struct {
-	repo *repository.ProductRepo
+	repo          *repository.ProductRepo
+	inventoryRepo *repository.InventoryRepo
 }
 
-func NewProductService(repo *repository.ProductRepo) *ProductService {
-	return &ProductService{repo: repo}
+func NewProductService(repo *repository.ProductRepo, inventoryRepo *repository.InventoryRepo) *ProductService {
+	return &ProductService{
+		repo:          repo,
+		inventoryRepo: inventoryRepo,
+	}
 }
 
 func (s *ProductService) CreateProduct(product *model.Product) error {
@@ -21,9 +25,12 @@ func (s *ProductService) CreateProduct(product *model.Product) error {
 	if product.Price <= 0 {
 		return errors.New("price must be greater than zero")
 	}
-	// default availability
+	if err := s.repo.Create(product); err != nil {
+		return err
+	}
 
-	return s.repo.Create(product)
+	// Initialize inventory with 0 stock
+	return s.inventoryRepo.UpdateStock(product.ID, 0)
 }
 
 func (s *ProductService) GetProduct(id int) (*model.Product, error) {

@@ -1,0 +1,30 @@
+package router
+
+import (
+	"inventory-management-app/internal/api"
+
+	"github.com/gorilla/mux"
+)
+
+func RegisterRoutes(r *mux.Router,
+	UserHandler *api.UserHandler,
+	ProductHandler *api.ProductHandler,
+	InventoryHandler *api.InventoryHandler,
+) {
+	// User routes
+	r.HandleFunc("/users", UserHandler.CreateUser).Methods("POST")
+	r.HandleFunc("/users/{id}", UserHandler.FindByID).Methods("GET")
+
+	// Product routes
+	r.HandleFunc("/products", ProductHandler.CreateProduct).Methods("POST")
+	r.HandleFunc("/products", ProductHandler.ListProducts).Methods("GET")
+	r.HandleFunc("/products/search", ProductHandler.SearchProducts).Methods("GET")
+	r.HandleFunc("/products/{id}", ProductHandler.GetProduct).Methods("GET")
+	r.HandleFunc("/products/{id}", ProductHandler.UpdateProduct).Methods("PUT")
+	r.HandleFunc("/products/{id}", ProductHandler.DeleteProduct).Methods("DELETE")
+
+	// Inventory routes
+	r.HandleFunc("/inventory", InventoryHandler.ListInventory).Methods("GET")
+	r.HandleFunc("/inventory/{product_id}", InventoryHandler.GetStock).Methods("GET")
+	r.HandleFunc("/inventory/{product_id}", InventoryHandler.UpdateStock).Methods("PUT")
+}

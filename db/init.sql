@@ -3,7 +3,7 @@ CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(150) UNIQUE NOT NULL,
-    role VARCHAR(20) CHECK (role IN ('ADMIN', 'USER')),
+    -- role VARCHAR(20) CHECK (role IN ('ADMIN', 'USER')),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

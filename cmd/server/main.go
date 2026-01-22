@@ -6,8 +6,13 @@ import (
 	"net/http"
 	"os"
 
+	"inventory-management-app/internal/api"
 	"inventory-management-app/internal/db"
+	"inventory-management-app/internal/repository"
+	"inventory-management-app/internal/router"
+	"inventory-management-app/internal/service"
 
+	"github.com/gorilla/mux"
 	"github.com/joho/godotenv"
 )
 
@@ -22,7 +27,25 @@ func main() {
 	defer db.CloseDB()
 
 	// Create router
-	r := router.NewRouter()
+	r := mux.NewRouter()
+
+	// Initialize repositories
+	userRepo := repository.NewUserRepo(db.GetDB())
+	productRepo := repository.NewProductRepo(db.GetDB())
+	inventoryRepo := repository.NewInventoryRepo(db.GetDB())
+
+	// Initialize services
+	userService := service.NewUserService(userRepo)
+	inventoryService := service.NewInventoryService(inventoryRepo)
+	productService := service.NewProductService(productRepo, inventoryRepo)
+
+	// Initialize handlers
+	userHandler := api.NewUserHandler(userService)
+	productHandler := api.NewProductHandler(productService)
+	inventoryHandler := api.NewInventoryHandler(inventoryService)
+
+	// Register routes
+	router.RegisterRoutes(r, userHandler, productHandler, inventoryHandler)
 
 	// Get server configuration
 	host := os.Getenv("SERVER_HOST")

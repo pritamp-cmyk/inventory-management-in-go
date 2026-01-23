@@ -13,6 +13,7 @@ func RegisterRoutes(r *mux.Router,
 ) {
 	// User routes
 	r.HandleFunc("/users", UserHandler.CreateUser).Methods("POST")
+	r.HandleFunc("/users/login", UserHandler.Login).Methods("POST")
 	r.HandleFunc("/users/{id}", UserHandler.FindByID).Methods("GET")
 
 	// Product routes

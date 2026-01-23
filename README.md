@@ -34,5 +34,6 @@ go run cmd/server/main.go
 - `PUT /inventory/{product_id}`: Update stock level for a product.
 
 <!-- ### Users -->
-- `POST /users`: Create a new user.
+- `POST /users/auth/signup`: Create a new user (Signup).
+- `POST /users/auth/login`: User login.
 - `GET /users/{id}`: Get user by ID.

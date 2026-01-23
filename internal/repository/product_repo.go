@@ -30,7 +30,7 @@ INSERT INTO products (name, category, description, price, supplier) VALUES ($1, 
 func (r *ProductRepo) FindById(id int) (*model.Product, error) {
 	product := &model.Product{}
 	query := `
-	SELECT id, name, category, description, price, supplier, created_at FROM products WHERE id=$1
+	SELECT id, name, COALESCE(category, ''), description, price, COALESCE(supplier, ''), created_at FROM products WHERE id=$1
 	`
 	err := r.DB.QueryRow(query, id).Scan(
 		&product.ID,
@@ -72,7 +72,7 @@ func (r *ProductRepo) Delete(id int) error {
 
 func (r *ProductRepo) Search(queryStr string) ([]model.Product, error) {
 	query := `
-	SELECT id, name, category, description, price, supplier, created_at FROM products 
+	SELECT id, name, COALESCE(category, ''), description, price, COALESCE(supplier, ''), created_at FROM products 
 	WHERE name ILIKE $1 OR category ILIKE $1
 	`
 	rows, err := r.DB.Query(query, "%"+queryStr+"%")
@@ -102,7 +102,7 @@ func (r *ProductRepo) Search(queryStr string) ([]model.Product, error) {
 
 func (r *ProductRepo) ListAll() ([]model.Product, error) {
 	query := `
-	SELECT id, name, category, description, price, supplier, created_at FROM products
+	SELECT id, name, COALESCE(category, ''), description, price, COALESCE(supplier, ''), created_at FROM products
 	`
 	rows, err := r.DB.Query(query)
 	if err != nil {

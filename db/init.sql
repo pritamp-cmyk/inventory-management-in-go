@@ -37,13 +37,13 @@ CREATE INDEX idx_inventory_stock ON inventory(stock);
 -- VIEW for Inventory Listing
 CREATE VIEW vw_product_inventory AS
 SELECT 
-    p.id, 
+    p.id AS product_id, 
     p.name, 
-    p.category, 
+    COALESCE(p.category, '') AS category, 
     p.price, 
     i.stock, 
     i.min_stock_level,
-    p.supplier,
+    COALESCE(p.supplier, '') AS supplier,
     i.updated_at
 FROM products p
 JOIN inventory i ON p.id = i.product_id;

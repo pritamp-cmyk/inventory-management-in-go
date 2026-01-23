@@ -47,7 +47,7 @@ func (r *InventoryRepo) GetStock(productID int) (*model.Inventory, error) {
 
 func (r *InventoryRepo) ListInventory() ([]model.Inventory, error) {
 	query := `
-	SELECT product_id, name, category, price, stock, min_stock_level, updated_at 
+	SELECT product_id, name, COALESCE(category, ''), price, stock, min_stock_level, updated_at 
 	FROM vw_product_inventory
 	ORDER BY name ASC
 	`
@@ -78,7 +78,7 @@ func (r *InventoryRepo) ListInventory() ([]model.Inventory, error) {
 
 func (r *InventoryRepo) GetLowStock() ([]model.Inventory, error) {
 	query := `
-	SELECT product_id, name, category, price, stock, min_stock_level, updated_at 
+	SELECT product_id, name, COALESCE(category, ''), price, stock, min_stock_level, updated_at 
 	FROM vw_product_inventory
 	WHERE stock <= min_stock_level
 	`

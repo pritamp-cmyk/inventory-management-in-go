@@ -1,26 +1,26 @@
-# Product Inventory Management Backend
+<!-- Product Inventory Management Backend -->
 
 This is the Go backend for the Product Inventory Management Android application.
 
-## Prerequisites
+<!-- ## Prerequisites -->
 - Go 1.25.6 or later
 - PostgreSQL
 
-## Setup
+<!-- ## Setup -->
 1. Clone the repository.
 2. Create a PostgreSQL database and user as specified in `.env.example`.
-3. Run the migrations in `db/init.sql`.
+3. Run the migrations for database schema in `db/init.sql`.
 4. Copy `.env.example` to `.env` and update the values.
 5. Run `go mod tidy` to install dependencies.
 
-## Running the server
+<!-- ## Running the server -->
 ```bash
 go run cmd/server/main.go
 ```
+<!-- 
+## API Endpoints -->
 
-## API Endpoints
-
-### Products
+<!-- ### Products -->
 - `POST /products`: Create a new product.
 - `GET /products`: List all products.
 - `GET /products/{id}`: Get product by ID.
@@ -28,11 +28,11 @@ go run cmd/server/main.go
 - `DELETE /products/{id}`: Delete a product.
 - `GET /products/search?name=...`: Search products by name.
 
-### Inventory
+<!-- ### Inventory -->
 - `GET /inventory`: List all stock levels.
 - `GET /inventory/{product_id}`: Get stock level for a product.
 - `PUT /inventory/{product_id}`: Update stock level for a product.
 
-### Users
+<!-- ### Users -->
 - `POST /users`: Create a new user.
 - `GET /users/{id}`: Get user by ID.

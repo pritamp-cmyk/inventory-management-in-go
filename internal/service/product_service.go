@@ -29,8 +29,8 @@ func (s *ProductService) CreateProduct(product *model.Product) error {
 		return err
 	}
 
-	// Initialize inventory with 0 stock
-	return s.inventoryRepo.UpdateStock(product.ID, 0)
+	// Initialize inventory with 0 stock and default min stock level of 5
+	return s.inventoryRepo.UpdateStock(product.ID, 0, 5)
 }
 
 func (s *ProductService) GetProduct(id int) (*model.Product, error) {
@@ -57,8 +57,8 @@ func (s *ProductService) DeleteProduct(id int) error {
 	return s.repo.Delete(id)
 }
 
-func (s *ProductService) SearchProducts(name string) ([]model.Product, error) {
-	return s.repo.Search(name)
+func (s *ProductService) SearchProducts(query string) ([]model.Product, error) {
+	return s.repo.Search(query)
 }
 
 func (s *ProductService) ListProducts() ([]model.Product, error) {

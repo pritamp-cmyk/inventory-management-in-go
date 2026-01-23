@@ -25,6 +25,8 @@ func RegisterRoutes(r *mux.Router,
 
 	// Inventory routes
 	r.HandleFunc("/inventory", InventoryHandler.ListInventory).Methods("GET")
+	r.HandleFunc("/inventory/low-stock", InventoryHandler.ListLowStock).Methods("GET")
 	r.HandleFunc("/inventory/{product_id}", InventoryHandler.GetStock).Methods("GET")
 	r.HandleFunc("/inventory/{product_id}", InventoryHandler.UpdateStock).Methods("PUT")
+	r.HandleFunc("/inventory/{product_id}/adjust", InventoryHandler.AdjustStock).Methods("POST")
 }

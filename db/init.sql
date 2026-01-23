@@ -11,8 +11,10 @@ CREATE TABLE users (
 CREATE TABLE products (
     id SERIAL PRIMARY KEY,
     name VARCHAR(150) NOT NULL,
+    category VARCHAR(100),
     description TEXT,
     price DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    supplier VARCHAR(150),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -20,6 +22,7 @@ CREATE TABLE products (
 CREATE TABLE inventory (
     product_id INT PRIMARY KEY,
     stock INT NOT NULL CHECK (stock >= 0),
+    min_stock_level INT NOT NULL DEFAULT 5,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (product_id)
         REFERENCES products(id)
@@ -28,4 +31,19 @@ CREATE TABLE inventory (
 
 -- INDEXES
 CREATE INDEX idx_products_name ON products(name);
+CREATE INDEX idx_products_category ON products(category);
 CREATE INDEX idx_inventory_stock ON inventory(stock);
+
+-- VIEW for Inventory Listing
+CREATE VIEW vw_product_inventory AS
+SELECT 
+    p.id, 
+    p.name, 
+    p.category, 
+    p.price, 
+    i.stock, 
+    i.min_stock_level,
+    p.supplier,
+    i.updated_at
+FROM products p
+JOIN inventory i ON p.id = i.product_id;

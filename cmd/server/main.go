@@ -7,9 +7,13 @@ import (
 
 	"inventory-management-app/internal/api"
 	"inventory-management-app/internal/db"
+	"inventory-management-app/internal/metrics"
+	"inventory-management-app/internal/middleware"
 	"inventory-management-app/internal/repository"
 	"inventory-management-app/internal/router"
 	"inventory-management-app/internal/service"
+
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 
 	"github.com/gorilla/mux"
 	"github.com/joho/godotenv"
@@ -25,8 +29,13 @@ func main() {
 	}
 	defer db.CloseDB()
 
-	r := mux.NewRouter()
+	metrics.Init()
 
+	r := mux.NewRouter()
+	//metrics
+
+	r.Use(middleware.Metrics)
+	r.Handle("/metrics", promhttp.Handler()).Methods("GET")
 	// Repositories
 	userRepo := repository.NewUserRepo(db.GetDB())
 	productRepo := repository.NewProductRepo(db.GetDB())
@@ -48,7 +57,7 @@ func main() {
 	// Render provides PORT
 	port := os.Getenv("PORT")
 	if port == "" {
-		port = "8080" // local fallback
+		port = "8082" // local fallback
 	}
 
 	log.Println("Server running on port", port)

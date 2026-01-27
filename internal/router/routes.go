@@ -11,6 +11,7 @@ func RegisterRoutes(r *mux.Router,
 	ProductHandler *api.ProductHandler,
 	InventoryHandler *api.InventoryHandler,
 ) {
+
 	// User APIs
 	r.HandleFunc("/users/signup", UserHandler.CreateUser).Methods("POST")
 	r.HandleFunc("/users/login", UserHandler.Login).Methods("POST")
